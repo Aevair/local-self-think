@@ -1,0 +1,89 @@
+{
+  "name": "local-self-think",
+  "version": "0.18.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "自省",
+      "en": "Self-Think"
+    },
+    "icon": "lightbulb",
+    "wants": [
+      "message"
+    ],
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "logicnet",
+          "label": {
+            "zh": "逻辑链",
+            "en": "Logic"
+          },
+          "icon": "book",
+          "effect": [
+            {
+              "type": "open",
+              "page": "panel:logic"
+            }
+          ]
+        }
+      ],
+      "message.actions": [
+        {
+          "id": "review",
+          "label": {
+            "zh": "自省",
+            "en": "Reflect"
+          },
+          "icon": "refresh"
+        }
+      ],
+      "panels": [
+        {
+          "id": "logic",
+          "title": {
+            "zh": "逻辑网 · 长期记忆",
+            "en": "Logic · Memory"
+          },
+          "icon": "book",
+          "placement": [
+            "chat.panel",
+            "session.tab",
+            "features"
+          ]
+        },
+        {
+          "id": "guide",
+          "title": {
+            "zh": "自省用法",
+            "en": "Self-Think Guide"
+          },
+          "icon": "lightbulb",
+          "placement": [
+            "chat.panel",
+            "session.tab",
+            "features"
+          ]
+        }
+      ],
+      "composer.strip": [
+        {
+          "id": "status",
+          "icon": "book",
+          "panel": "logic"
+        }
+      ]
+    }
+  }
+}
